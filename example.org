@@ -1,0 +1,98 @@
+#+TITLE: test org-mode roff support
+#+DATE: 2025-11-18
+#+OPTIONS: tex:roff-mathml
+
+* roff
+Simple test. Result is included as a picture to simplify the (re)learning ~roff~.
+
+#+begin_src roff :file example1.png
+.PH ""
+.EQ
+delim $$
+.EN
+.ce 1
+\s+3\fBMath Quiz\fP  \(rh \fIShow all work!\fP
+.LB 3 0 0 1
+.LI
+Calculate the following:
+.LB 3 0 0 2 a)
+.LI
+$int sub 0 sup pi sqrt{( x + a ) sup 3} ~ dx$ for $a >= 0$
+.sp 15
+.EQ
+int sub 0 sup pi sqrt{( x + a ) sup 3} ~ dx
+.EN
+.LI
+$sum from {n = 1} to {inf} {2 sup {-n}}$
+.LE
+.sp 12
+.LI
+Prove: $lim from {theta -> 0} ~ {{sin theta} over theta} = 1$
+.LE
+#+end_src
+
+With the header argument ~:macros~ it is possible to overwrite the default macros used for the generation.
+The file ending selects the picture format used.
+#+begin_src roff :file example2.gif :macros -e -p -ms
+.TL
+Test
+
+.NH 1
+A simple graphic
+
+.PS
+circle
+arrow
+box
+.PE
+
+.NH 2
+A more complicated graphic
+
+.PS
+ellipse "document";
+arrow;
+box "\fIpic\fP(1)"
+arrow;
+box width 1.2 "\fIgtbl\fP(1) or \fIgeqn\fP(1)" "(optional)" dashed;
+arrow;
+box "\fIgtroff\fP(1)";
+arrow;
+ellipse "PostScript"
+.PE
+
+.NH 1
+A math formula
+
+.EQ
+lim from {theta -> 0} ~ {{sin theta} over theta} = 1
+.EN
+#+end_src
+
+* MathML
+:PROPERTIES:
+:EXPORT_OPTIONS:   tex:roff
+:header-args:roff: :results verbatim html
+:END:
+Test inline MathML with $pi$ and $$ a = sqrt 2 $$.
+For this the option ~tex:roff-mathml~ needs to be set.
+Better use \[ x = 37 over 71 \] or \( int sub 0 sup pi sqrt{( x + a ) sup 3} \).
+
+A simple block without ~roff~ markup.
+
+#+begin_src roff :mathml t
+int sub 0 sup pi sqrt{( x + a ) sup 3}
+#+end_src
+
+And a block with multiple equations separated with the ~roff~ markup.
+#+begin_src roff :mathml t
+.EQ
+int sub 0 sup pi sqrt{( x + a ) sup 3}
+.EN
+
+Some text inside a roff block.
+
+.EQ
+sqrt{ 1 over { 3 + pi } }
+.EN
+#+end_src
